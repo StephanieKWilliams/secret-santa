@@ -44,21 +44,26 @@ function letItSnow(container, count) {
   }
 }
 
+/** Burst of confetti out of the top of the box. Drawn inside a clipped fixed layer
+ *  so pieces flying off-screen can never make the page scroll or zoom out on phones. */
 function confetti(origin) {
   if (reducedMotion) return;
-  const { left, top, width, height } = origin.getBoundingClientRect();
+  const fx = $("#fx");
+  const { left, top, width } = origin.getBoundingClientRect();
   const x = left + width / 2;
-  const y = top + height / 2;
+  const y = top + width * 0.35;
   const colors = ["#e63946", "#f4c95d", "#2a9d6f", "#ffffff", "#ffd6a5"];
-  for (let i = 0; i < 90; i++) {
+  const count = innerWidth < 500 ? 60 : 90;
+  for (let i = 0; i < count; i++) {
     const bit = el("i", { className: "confetti" });
     bit.style.cssText = `left:${x}px;top:${y}px;background:${colors[i % colors.length]};` +
       `width:${6 + Math.random() * 6}px;height:${4 + Math.random() * 6}px`;
-    document.body.append(bit);
-    const angle = Math.random() * Math.PI * 2;
-    const power = 120 + Math.random() * 260;
+    fx.append(bit);
+    // Mostly upwards (a fountain out of the box), then gravity pulls it down.
+    const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.2;
+    const power = 140 + Math.random() * 220;
     const dx = Math.cos(angle) * power;
-    const dy = Math.sin(angle) * power - 160;
+    const dy = Math.sin(angle) * power;
     bit.animate(
       [
         { transform: "translate(-50%, -50%) rotate(0deg)", opacity: 1 },
@@ -97,16 +102,24 @@ function showReveal(token) {
   add("Note", ticket.note);
   details.hidden = !details.children.length;
 
+  // Shake → lid flies off with a glow and confetti → present fades → match appears.
   const gift = $("#gift");
+  const showResult = () => {
+    $("#closed").hidden = true;
+    $("#r-result").hidden = false;
+  };
   gift.addEventListener("click", () => {
-    gift.classList.add("opening");
-    gift.disabled = true;
+    // Not `disabled`: phones grey out disabled buttons mid-animation.
+    gift.setAttribute("aria-disabled", "true");
+    navigator.vibrate?.(30);
+    if (reducedMotion) return showResult();
+    gift.classList.add("shaking");
     setTimeout(() => {
-      confetti(gift);
-      gift.hidden = true;
-      $("#r-intro").hidden = true;
-      $("#r-result").hidden = false;
-    }, reducedMotion ? 0 : 650);
+      gift.classList.replace("shaking", "open");
+      confetti(gift.querySelector(".gift-art"));
+    }, 400);
+    setTimeout(() => $("#closed").classList.add("fade-out"), 1050);
+    setTimeout(showResult, 1300);
   }, { once: true });
 }
 

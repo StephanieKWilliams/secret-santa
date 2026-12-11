@@ -13,6 +13,7 @@
 <body>
   <div id="snow" class="snow" aria-hidden="true"></div>
   <div id="ground" class="treeline" aria-hidden="true" hidden></div>
+  <div id="fx" aria-hidden="true"></div>
 
   <!-- Organizer view -->
   <main id="organizer" hidden>
@@ -117,24 +118,28 @@
       <div class="tag-hole" aria-hidden="true"></div>
       <p class="eyebrow" id="r-event"></p>
       <h1>Hi <span id="r-giver"></span>!</h1>
-      <p id="r-intro" class="lede-dark">Someone's counting on you for a gift this year.<br>Open the present to see who.</p>
+      <div id="closed">
+        <p id="r-intro" class="lede-dark">Someone's counting on you for a gift this year.<br>Open the present to see who.</p>
 
-      <button type="button" id="gift" class="gift" aria-label="Open the present to reveal your match">
-        <svg viewBox="0 0 120 112" aria-hidden="true">
-          <g class="box">
-            <rect x="18" y="52" width="84" height="56" rx="4" fill="var(--red-dark)"/>
-            <rect x="54" y="52" width="12" height="56" fill="var(--gold)"/>
-          </g>
-          <g class="lid">
-            <path d="M60 32 C44 8 24 18 40 31 Z" fill="var(--gold)"/>
-            <path d="M60 32 C76 8 96 18 80 31 Z" fill="var(--gold)"/>
-            <rect x="12" y="32" width="96" height="22" rx="4" fill="var(--red)"/>
-            <rect x="54" y="32" width="12" height="22" fill="var(--gold-light)"/>
-            <circle cx="60" cy="31" r="6" fill="var(--gold-light)"/>
-          </g>
-        </svg>
-        <span class="tap">Tap to open</span>
-      </button>
+        <button type="button" id="gift" class="gift" aria-label="Open the present to reveal your match">
+          <!-- Lid and box are separate elements so they animate reliably on mobile Safari -->
+          <span class="gift-art" aria-hidden="true">
+            <span class="glow"></span>
+            <svg class="lid" viewBox="0 6 120 49">
+              <path d="M60 32 C44 8 24 18 40 31 Z" fill="var(--gold)"/>
+              <path d="M60 32 C76 8 96 18 80 31 Z" fill="var(--gold)"/>
+              <rect x="12" y="32" width="96" height="22" rx="4" fill="var(--red)"/>
+              <rect x="54" y="32" width="12" height="22" fill="var(--gold-light)"/>
+              <circle cx="60" cy="31" r="6" fill="var(--gold-light)"/>
+            </svg>
+            <svg class="box" viewBox="0 52 120 56">
+              <rect x="18" y="52" width="84" height="56" rx="4" fill="var(--red-dark)"/>
+              <rect x="54" y="52" width="12" height="56" fill="var(--gold)"/>
+            </svg>
+          </span>
+          <span class="tap">Tap to open</span>
+        </button>
+      </div>
 
       <div id="r-result" hidden>
         <p class="label">You're the Secret Santa for</p>

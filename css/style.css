@@ -276,13 +276,14 @@ body.festive {
     radial-gradient(ellipse at 50% -10%, #1f5a3e, transparent 60%),
     linear-gradient(180deg, var(--pine), var(--pine-2));
   background-attachment: fixed;
-  display: grid; place-items: center;
-  padding: 24px 16px;
+  display: grid; place-items: start center;
+  /* Pinned near the top (not centred) so the tag doesn't jump when it opens */
+  padding: max(28px, 7vh) 16px 120px;
+  min-height: 100dvh;
 }
 
 #snow { position: fixed; z-index: 0; }
 #ground { position: fixed; left: 0; right: 0; bottom: 0; z-index: 0; height: 130px; background-size: auto 130px; }
-body.festive { padding-bottom: 110px; }
 
 #reveal, #invalid { position: relative; z-index: 1; width: 100%; max-width: 440px; }
 
@@ -313,21 +314,56 @@ body.festive { padding-bottom: 110px; }
 .tag h1 { font-size: clamp(2rem, 9vw, 2.6rem); color: #c0313a; overflow-wrap: anywhere; }
 .lede-dark { color: #66716a; margin: 12px 0 0; }
 
+#closed { transition: opacity .25s ease, transform .25s ease; }
+#closed.fade-out { opacity: 0; transform: scale(.96); }
+
 .gift {
-  display: grid; justify-items: center; gap: 4px;
-  margin: 18px auto 0; padding: 8px 24px 4px;
+  display: grid; justify-items: center; gap: 10px;
+  margin: 22px auto 0; padding: 8px 24px 4px;
   background: none; border: none;
+  -webkit-tap-highlight-color: transparent;  /* no grey flash on tap */
+  touch-action: manipulation;                /* no double-tap zoom */
+  -webkit-user-select: none; user-select: none;
 }
-.gift svg { width: 170px; height: auto; overflow: visible; filter: drop-shadow(0 10px 12px rgb(0 0 0 / .18)); }
-.gift .lid, .gift .box { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .5s cubic-bezier(.3,1.6,.5,1), opacity .4s; }
-.gift:not(.opening) svg { animation: wiggle 2.8s ease-in-out infinite; transform-origin: 50% 100%; }
-.gift:not(.opening):hover .lid { transform: translateY(-5px); }
-.gift.opening .lid { transform: translate(18px, -60px) rotate(22deg); opacity: 0; }
-.gift.opening .box { transform: scale(1.08); }
+.gift:hover, .gift:active { background: none; transform: none; }
+.gift-art {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center;
+  width: 170px;
+  transform-origin: 50% 100%;
+  animation: wiggle 2.8s ease-in-out infinite;
+  filter: drop-shadow(0 10px 12px rgb(0 0 0 / .18));
+}
+.gift-art svg { display: block; width: 170px; height: auto; }
+.gift-art .lid {
+  position: relative; z-index: 2;
+  margin-bottom: -4px;
+  transition: transform .6s cubic-bezier(.2,.8,.3,1), opacity .45s ease .15s;
+}
+.gift-art .box { position: relative; z-index: 1; transition: transform .35s ease; }
+.glow {
+  position: absolute; z-index: 0; left: 50%; top: 42%;
+  width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%;
+  background: radial-gradient(circle, #fffbe6 0%, rgb(240 201 106 / .75) 35%, transparent 70%);
+  opacity: 0; transform: scale(.2);
+  transition: transform .7s ease-out, opacity .7s ease-out;
+}
 .gift .tap {
   font-size: .82rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
   color: #9a222a;
+  transition: opacity .2s;
 }
+@media (hover: hover) {
+  .gift:hover .lid { transform: translateY(-6px) rotate(-2deg); }
+}
+.gift.shaking .gift-art { animation: shake .4s linear; }
+.gift.open .gift-art { animation: none; }
+.gift.open .lid { transform: translate(46px, -120px) rotate(38deg); opacity: 0; }
+.gift.open .box { transform: translateY(4px) scale(.96); }
+.gift.open .glow { opacity: 1; transform: scale(3.6); }
+.gift.shaking .tap, .gift.open .tap { opacity: 0; }
+
+#fx { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 10; }
 
 #r-result { animation: rise .6s cubic-bezier(.2,.9,.3,1.2); }
 .label { margin: 26px 0 4px; color: #66716a; }
@@ -365,6 +401,14 @@ body.festive { padding-bottom: 110px; }
   86% { transform: rotate(6deg); }
   90% { transform: rotate(-4deg); }
   94% { transform: rotate(3deg); }
+}
+@keyframes shake {
+  0%, 100% { transform: rotate(0); }
+  15% { transform: rotate(-7deg) translateY(-2px); }
+  30% { transform: rotate(6deg); }
+  45% { transform: rotate(-5deg) translateY(-3px); }
+  60% { transform: rotate(4deg); }
+  75% { transform: rotate(-2deg) translateY(-1px); }
 }
 @keyframes rise { from { transform: translateY(14px) scale(.97); opacity: 0; } }
 @keyframes chip-in { from { transform: scale(.85); opacity: 0; } }

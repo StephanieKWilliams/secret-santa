@@ -1,8 +1,8 @@
 # Secret Santa 🎁
 
 A Secret Santa draw for the office. Everyone is matched with a random coworker,
-and each person gets a private link that shows only their own match. The organizer
-never sees the assignments, so they can join in too.
+and each person gets a private link that shows only their own match. The full
+who-got-who record stays hidden until the organizer chooses to open it, so they can join in too.
 
 **Live:** https://stephaniekwilliams.github.io/secret-santa/
 
@@ -20,6 +20,9 @@ The draw guarantees:
 - everyone gives exactly one gift and receives exactly one
 - exclusions are respected
 - every valid draw is equally likely (it uses `crypto.getRandomValues`)
+
+**Who got who:** the organizer's page keeps a record of the draw, hidden until you click
+**Show who got who**, with a **Download record (.csv)** button for Excel or Google Sheets.
 
 Your inputs and the generated links are saved in the browser's localStorage, so
 you can come back and resend a link if someone loses theirs.

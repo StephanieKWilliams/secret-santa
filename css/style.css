@@ -340,3 +340,13 @@ body.festive {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Small phones ---------- */
+@media (max-width: 520px) {
+  .band { padding: 48px 20px 108px; }
+  h2 { font-size: 1.22rem; gap: 10px; flex-wrap: nowrap; }
+  .num { width: 26px; height: 26px; font-size: .8rem; flex-shrink: 0; }
+  .pill { white-space: nowrap; }
+  .progress { flex: 1 1 100%; }
+  .tag { padding: 48px 22px 30px; }
+}

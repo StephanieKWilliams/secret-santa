@@ -4,6 +4,8 @@ A Secret Santa draw for the office. Everyone is matched with a random coworker,
 and each person gets a private link that shows only their own match. The organizer
 never sees the assignments, so they can join in too.
 
+**Live:** https://stephaniekwilliams.github.io/secret-santa/
+
 ## How it works
 
 1. Open the app and enter the event name, budget, date, and participants (one per line).
@@ -33,9 +35,9 @@ npm test         # runs the draw logic tests (Node 18+)
 
 ## Share it with your team
 
-The links point to wherever the app is hosted, so coworkers need to reach it. Host the
-folder on any static host, such as GitHub Pages, Netlify, Cloudflare Pages, or an internal web server.
-Links made from `localhost` only work on your own machine.
+The app is hosted on GitHub Pages and redeploys automatically on every push to `main`.
+Always run the draw from the live address above: links point to whatever address the page was
+opened from, so links made on `localhost` only work on your own machine.
 
 ## Privacy note
 

@@ -61,7 +61,7 @@ h1, h2 { font-family: var(--serif); font-weight: 700; line-height: 1.1; margin: 
     radial-gradient(circle at 20% 120%, rgb(255 255 255 / .08), transparent 50%),
     linear-gradient(160deg, var(--pine), var(--pine-2));
   color: #f4efe4;
-  padding: 64px 20px 120px;
+  padding: 64px 0 0;
   text-align: center;
 }
 /* static snow dots */
@@ -83,11 +83,26 @@ h1, h2 { font-family: var(--serif); font-weight: 700; line-height: 1.1; margin: 
   background: repeating-linear-gradient(-45deg, var(--red) 0 14px, #f4efe4 14px 28px);
   opacity: .9;
 }
-.band-inner { position: relative; max-width: 620px; margin: 0 auto; }
+.band-inner { position: relative; z-index: 1; max-width: 620px; margin: 0 auto; padding: 0 20px 8px; }
+
+/* Christmas trees on a snowy bank, tiling across the full width */
+.treeline {
+  height: 110px;
+  background: url("../img/treeline.svg") repeat-x center bottom / auto 110px;
+  pointer-events: none;
+}
+.band .treeline { position: relative; z-index: 1; margin-bottom: 6px; }
+
+/* Falling snow */
+.snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.snow span {
+  position: absolute; top: -10px; border-radius: 50%; background: #fff;
+  animation: fall linear infinite;
+}
 .band h1 { font-size: clamp(2.6rem, 8vw, 4rem); letter-spacing: -.01em; }
 .lede { margin: 14px auto 0; max-width: 44ch; color: rgb(244 239 228 / .82); font-size: 1.05rem; }
 
-.wrap { max-width: 720px; margin: -72px auto 0; padding: 0 16px 48px; position: relative; }
+.wrap { max-width: 720px; margin: 28px auto 0; padding: 0 16px 48px; position: relative; }
 
 .card {
   background: var(--card);
@@ -234,6 +249,24 @@ button.done, button.done:hover { background: var(--green); border-color: var(--g
   font-size: .88rem; color: var(--ink);
 }
 
+/* Who got who */
+.drawn { margin: 14px 0 0; font-size: .85rem; font-weight: 600; color: var(--muted); }
+#record .row { margin-top: 16px; }
+.pairs {
+  list-style: none; padding: 0; margin: 18px 0 0;
+  display: grid; gap: 8px;
+  animation: rise .3s ease-out;
+}
+.pairs li {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 12px;
+  background: var(--field); border: 1px solid var(--line);
+}
+.pairs .who { display: flex; align-items: center; gap: 10px; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.pairs .who:last-child { flex-direction: row-reverse; text-align: right; }
+.pairs .avatar { width: 32px; height: 32px; font-size: .72rem; }
+.pairs .arrow { color: var(--red); font-weight: 700; font-size: 1.2rem; }
+
 footer { text-align: center; color: var(--muted); font-size: .82rem; padding-top: 8px; }
 
 /* ---------- Participant reveal ---------- */
@@ -247,11 +280,9 @@ body.festive {
   padding: 24px 16px;
 }
 
-#snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
-#snow span {
-  position: absolute; top: -10px; border-radius: 50%; background: #fff;
-  animation: fall linear infinite;
-}
+#snow { position: fixed; z-index: 0; }
+#ground { position: fixed; left: 0; right: 0; bottom: 0; z-index: 0; height: 130px; background-size: auto 130px; }
+body.festive { padding-bottom: 110px; }
 
 #reveal, #invalid { position: relative; z-index: 1; width: 100%; max-width: 440px; }
 
@@ -325,7 +356,8 @@ body.festive {
 .confetti { position: fixed; z-index: 10; border-radius: 2px; pointer-events: none; }
 
 @keyframes fall {
-  to { transform: translate(var(--drift), 105vh); }
+  from { top: -10px; transform: translateX(0); }
+  to { top: 100%; transform: translateX(var(--drift)); }
 }
 @keyframes wiggle {
   0%, 78%, 100% { transform: rotate(0); }
@@ -343,7 +375,11 @@ body.festive {
 
 /* ---------- Small phones ---------- */
 @media (max-width: 520px) {
-  .band { padding: 48px 20px 108px; }
+  .band { padding-top: 44px; }
+  .treeline { height: 84px; background-size: auto 84px; }
+  #ground { height: 100px; background-size: auto 100px; }
+  .pairs li { padding: 8px 10px; gap: 6px; }
+  .pairs .avatar { display: none; }
   h2 { font-size: 1.22rem; gap: 10px; flex-wrap: nowrap; }
   .num { width: 26px; height: 26px; font-size: .8rem; flex-shrink: 0; }
   .pill { white-space: nowrap; }

@@ -11,17 +11,20 @@
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
-  <div id="snow" aria-hidden="true"></div>
+  <div id="snow" class="snow" aria-hidden="true"></div>
+  <div id="ground" class="treeline" aria-hidden="true" hidden></div>
 
   <!-- Organizer view -->
   <main id="organizer" hidden>
     <header class="band">
+      <div class="snow" aria-hidden="true"></div>
       <div class="band-inner">
         <p class="eyebrow">Office gift exchange</p>
         <h1>Secret Santa</h1>
         <p class="lede">Add your team, draw names, and send everyone a private link.
-          Nobody, not even you, sees who got whom.</p>
+          Nobody sees who got whom until you choose to look.</p>
       </div>
+      <div class="treeline" aria-hidden="true"></div>
     </header>
 
     <div class="wrap">
@@ -85,6 +88,23 @@
         <p class="tip"><b>Copy message</b> gives you a ready-to-send invitation with the link in it.
           Rows are ticked once copied so you can keep track. Use <b>Copy all links</b> for a mail merge,
           but never post it in a group chat.</p>
+      </section>
+
+      <section id="record" class="card" hidden>
+        <div class="results-head">
+          <div>
+            <h2><span class="num">4</span>Who got who</h2>
+            <p class="hint">Your private record of the draw. It's kept in this browser only and stays hidden,
+              so you won't spoil your own surprise if you're taking part. Download a copy to sort out
+              mix-ups or for the big reveal at the party.</p>
+          </div>
+        </div>
+        <p class="drawn" id="drawn-at" hidden></p>
+        <div class="row">
+          <button type="button" id="toggle-record" class="secondary" aria-expanded="false" aria-controls="pairs">Show who got who</button>
+          <button type="button" id="download-record" class="secondary">Download record (.csv)</button>
+        </div>
+        <ol id="pairs" class="pairs" hidden></ol>
       </section>
 
       <footer>Runs entirely in your browser. Nothing is uploaded.</footer>

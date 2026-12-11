@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secret Santa</title>
+  <meta name="description" content="Draw names for the office gift exchange and send everyone a private link.">
+  <meta name="theme-color" content="#123d2a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div id="snow" aria-hidden="true"></div>
+
+  <!-- Organizer view -->
+  <main id="organizer" hidden>
+    <header class="band">
+      <div class="band-inner">
+        <p class="eyebrow">Office gift exchange</p>
+        <h1>Secret Santa</h1>
+        <p class="lede">Add your team, draw names, and send everyone a private link.
+          Nobody, not even you, sees who got whom.</p>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <form id="setup" class="card" novalidate>
+        <section class="step">
+          <h2><span class="num">1</span>The details</h2>
+          <div class="grid">
+            <label class="span-2">Event name
+              <input name="event" placeholder="Office Secret Santa" maxlength="80">
+            </label>
+            <label>Gift budget
+              <input name="budget" placeholder="e.g. KES 1,500" maxlength="40">
+            </label>
+            <label>Exchange date
+              <input name="date" type="date">
+            </label>
+            <label class="span-2"><span>Note for everyone <span class="opt">optional</span></span>
+              <input name="note" placeholder="Bring wrapped gifts to the break room by Friday" maxlength="200">
+            </label>
+          </div>
+        </section>
+
+        <section class="step">
+          <h2><span class="num">2</span>Who's taking part <span class="pill" id="count">0 people</span></h2>
+          <label>
+            <span class="hint">One name per line. You can paste straight from a spreadsheet or staff list.</span>
+            <textarea name="names" rows="7" placeholder="Amina&#10;Brian&#10;Chen&#10;Dalia" spellcheck="false"></textarea>
+          </label>
+          <div id="chips" class="chips" aria-live="polite"></div>
+
+          <details id="exclusions-box">
+            <summary>Keep certain people apart <span class="opt">optional</span></summary>
+            <label>
+              <span class="hint">People on the same line won't draw each other, e.g. couples, or a manager and their report.</span>
+              <textarea name="exclusions" rows="3" placeholder="Amina, Brian&#10;Chen, Dalia, Eli" spellcheck="false"></textarea>
+            </label>
+          </details>
+        </section>
+
+        <p id="error" class="error" role="alert" hidden></p>
+        <button type="submit" class="primary">Draw names</button>
+      </form>
+
+      <section id="results" class="card" hidden>
+        <div class="results-head">
+          <div>
+            <h2><span class="num">3</span>Send the links</h2>
+            <p class="hint">Send each person <strong>only their own link</strong> in a private message or email.
+              Don't open them yourself, or you'll spoil your own surprise.</p>
+          </div>
+          <div class="progress">
+            <span id="sent-label">0 of 0 sent</span>
+            <div class="bar"><i id="sent-bar"></i></div>
+          </div>
+        </div>
+        <ul id="links" class="links"></ul>
+        <div class="row">
+          <button type="button" id="copy-all" class="secondary">Copy all links</button>
+          <button type="button" id="redraw" class="ghost">Draw again</button>
+        </div>
+        <p class="tip"><b>Copy message</b> gives you a ready-to-send invitation with the link in it.
+          Rows are ticked once copied so you can keep track. Use <b>Copy all links</b> for a mail merge,
+          but never post it in a group chat.</p>
+      </section>
+
+      <footer>Runs entirely in your browser. Nothing is uploaded.</footer>
+    </div>
+  </main>
+
+  <!-- Participant view (opened from a private link) -->
+  <main id="reveal" hidden>
+    <div class="tag">
+      <div class="tag-hole" aria-hidden="true"></div>
+      <p class="eyebrow" id="r-event"></p>
+      <h1>Hi <span id="r-giver"></span>!</h1>
+      <p id="r-intro" class="lede-dark">Someone's counting on you for a gift this year.<br>Open the present to see who.</p>
+
+      <button type="button" id="gift" class="gift" aria-label="Open the present to reveal your match">
+        <svg viewBox="0 0 120 112" aria-hidden="true">
+          <g class="box">
+            <rect x="18" y="52" width="84" height="56" rx="4" fill="var(--red-dark)"/>
+            <rect x="54" y="52" width="12" height="56" fill="var(--gold)"/>
+          </g>
+          <g class="lid">
+            <path d="M60 32 C44 8 24 18 40 31 Z" fill="var(--gold)"/>
+            <path d="M60 32 C76 8 96 18 80 31 Z" fill="var(--gold)"/>
+            <rect x="12" y="32" width="96" height="22" rx="4" fill="var(--red)"/>
+            <rect x="54" y="32" width="12" height="22" fill="var(--gold-light)"/>
+            <circle cx="60" cy="31" r="6" fill="var(--gold-light)"/>
+          </g>
+        </svg>
+        <span class="tap">Tap to open</span>
+      </button>
+
+      <div id="r-result" hidden>
+        <p class="label">You're the Secret Santa for</p>
+        <p class="match" id="r-receiver"></p>
+        <dl id="r-details" class="ticket"></dl>
+        <p class="shh">Shh… keep it to yourself 🤫</p>
+      </div>
+    </div>
+  </main>
+
+  <main id="invalid" hidden>
+    <div class="tag">
+      <div class="tag-hole" aria-hidden="true"></div>
+      <h1>This link doesn't work</h1>
+      <p class="lede-dark">It may have been cut off when it was copied. Ask your organizer to send it again.</p>
+    </div>
+  </main>
+</body>
+</html>
